@@ -1,0 +1,28 @@
+# GCP Vertex AI NYC Taxi Tip Prediction
+
+This project demonstrates an end-to-end workflow for training and deploying a machine learning model on **Google Cloud Platform (GCP) Vertex AI** using the NYC Taxi dataset.
+
+## Project Overview
+
+- **Objective:** Predict taxi tips (`tip_pct`) based on trip and payment features.
+- **Dataset:** NYC Taxi dataset, split into training and evaluation tables in BigQuery.
+- **Model:** Tabular regression model trained using TensorFlow.
+- **Deployment:** The trained model is containerized with Docker and deployed to Vertex AI endpoint.
+- **Prediction:** JSON requests (`request.json`) are used to get predictions from the deployed endpoint.
+
+## Project Structure
+
+
+## How to Use
+
+1. Build the Docker image:
+
+```bash
+docker build -t taxi-train .
+
+
+docker run -it taxi-train \
+  --project <GCP_PROJECT_ID> \
+  --train_table <BQ_TRAIN_TABLE> \
+  --eval_table <BQ_EVAL_TABLE> \
+  --bucket <GCS_BUCKET>

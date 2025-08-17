@@ -1,0 +1,12 @@
+{
+  "instances": [
+    {
+      "dense_input": [
+        1,       // passenger_count
+        2,       // PULocationID
+        230,     // DOLocationID
+        15.5     // trip_distance
+      ]
+    }
+  ]
+}
